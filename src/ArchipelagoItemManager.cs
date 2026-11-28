@@ -4,6 +4,8 @@ using System.Text;
 using UnityEngine.XR;
 using UnityEngine;
 using BepInEx;
+using UnityEngine.UIElements;
+using System.Linq;
 
 namespace WOLAP
 {
@@ -15,6 +17,17 @@ namespace WOLAP
         public ArchipelagoItem[] ElVibCyl { get {return elVibratoCylinders; } }
         public ArchipelagoItem[] CurlyQuest { get {return curlyQuestItems; } }
         public ArchipelagoItem[] JellybeanItems { get {return jellybeanItems; } }
+
+        private Dictionary<string, string> regionLockMapUnlocks = new()
+        {
+          {"region_b_unlocked", "railcamp,Railroad Camp"},
+          {"region_c_unlocked", "fort2,Fort Alldead"},
+          {"region_d_unlocked", "breadwood,Breadwood"},
+          {"region_e_unlocked", "railcamp2,Railroad Camp"},
+          {"region_f_unlocked", "roybean,Roy Bean's House"},
+          {"region_g_unlocked", "frisco,Frisco"},
+          {"region_h_unlocked", "fort7,Alamo Rent-A-Mule"}
+        };
 
         private int nexmexFound;
         private ArchipelagoItem[] nexmexBooks = [
@@ -58,12 +71,24 @@ namespace WOLAP
             new ArchipelagoItem("Lime Lime Jellybeans", ["quest_jellybeans3"], sellWarning: true),
         ];
 
+        private int regionsFound;
+        private string[] regionUnlocks = [
+            "Comfortable Saddle",
+            "Horse's Nose Plugs",
+            "Horse's Anti-Neigh-Cromancy Amulet",
+            "Rubber Horse Shoes",
+            "Horse's Cool Shades",
+            "Horse's H.O.R.S.E Badge (Horses Organization of Real Safety Enthusiests)",
+            "Horse's Hoarse Throat Spray",
+        ];
+
         public ArchipelagoItemManager() {
             nexmexFound = GetSavedNexMexCount();
             elVibDevFound = GetSavedElVibDevCount();
             elVibCylFound = GetSavedElVibCylCount();
             curlyFound = GetSavedCurlyCount();
             jellyFound = GetJellybeanCount();
+            regionsFound = GetRegionsCount();
         }
 
         private int GetSavedNexMexCount()
@@ -136,6 +161,20 @@ namespace WOLAP
             else return 0;
         }
 
+        private int GetRegionsCount()
+        {
+            if (MPlayer.instance.data.TryGetValue(Constants.RegionLockCountFlag, out string value))
+            {
+                if (Int32.TryParse(value, out int val)) return val;
+                else
+                {
+                    WolapPlugin.Log.LogError($"Could not parse the {Constants.RegionLockCountFlag} flag count to an int.");
+                    return 0;
+                }
+            }
+            else return 0;
+        }
+
         public void ResetItemCounts()
         {
             nexmexFound = GetSavedNexMexCount();
@@ -143,6 +182,7 @@ namespace WOLAP
             elVibCylFound = GetSavedElVibCylCount();
             curlyFound = GetSavedCurlyCount();
             jellyFound = GetJellybeanCount();
+            regionsFound = GetRegionsCount();
         }
 
         public bool ProcessItem(string itemName)
@@ -152,7 +192,6 @@ namespace WOLAP
             ArchipelagoItem item = itemList.Find(item => item.Name == itemName);
             if (item == null) return false;
 
-            //TODO: Items that require special attributes/enchantments or other info (e.g. ghostwood visitor's permit/ID)
             switch (itemName)
             {
                 case "Progressive Nex-Mex Skillbook":
@@ -181,10 +220,59 @@ namespace WOLAP
                     jellyFound++;
                     MPlayer.instance.data[Constants.JellybeanCountFlag] = jellyFound.ToString();
                     return jelResult;
+                case "Progressive Region Unlock":
+                    bool regResult = ProcessItem(regionUnlocks[regionsFound]);
+                    regionsFound++;
+                    MPlayer.instance.data[Constants.RegionLockCountFlag] = regionsFound.ToString();
+                    return regResult;
                 case "Ghost Coach To Gun Manor":
                     WolapPlugin.UIManager.RcvItemQueue.Enqueue(new UIManager.ReceivedID(item.IDs[0], 1));
                     WolapPlugin.Log.LogInfo("Enabling Gun Manor coach in Dirtwater.");
                     //Don't actually need to do anything here, can just use the generic received_item_{} flag as a condition for the coach to appear
+                    return true;
+                case "Comfortable Saddle":
+                case "Horse's Nose Plugs":
+                case "Rubber Horse Shoes":
+                case "Horse's Anti-Neigh-Cromancy Amulet":
+                case "Horse's Cool Shades":
+                case "Horse's H.O.R.S.E Badge (Horses Organization of Real Safety Enthusiests)":
+                case "Horse's Hoarse Throat Spray":
+                    MPlayer.instance.data.Add($"{item.IDs[0]}", "1");
+                    WolapPlugin.UIManager.RcvItemQueue.Enqueue(new UIManager.ReceivedID(item.IDs[0], 1));
+                    WolapPlugin.Log.LogInfo($"{item.IDs[0]}.");
+
+                    MPlayer.instance.data.TryGetValue(Constants.RegionLock, out string flagVal);
+                    string arg = regionLockMapUnlocks[item.IDs[0]];
+                    if (MPlayer.instance.data.ContainsKey("need_to_get_soupstock") && itemName == "Horse's Anti-Neigh-Cromancy Amulet")
+                    {
+                        MCommand cmd = new MCommand(MCommand.Op.MAPUNLOCK, ["mine5,Soupstock Lode"]);
+                        MScript script = new MScript("script_mapunlock", new Dictionary<string, string>());
+                        MScript.State state = script.NewState("state_mapunlock");
+                        state.AddCommand(cmd);
+                        state.Execute();
+                    }
+                    if ((itemName == "Comfortable Saddle") | 
+                    (MPlayer.instance.data.ContainsKey("need_to_get_railcamp2") && itemName == "Horse's Anti-Neigh-Cromancy Amulet") | 
+                    (MPlayer.instance.data.ContainsKey("need_late_breadwood") && itemName == "Rubber Horse Shoes") | 
+                    (MPlayer.instance.data.ContainsKey("need_to_get_frisco") && itemName == "Horse's H.O.R.S.E Badge (Horses Organization of Real Safety Enthusiests)") |
+                    (MPlayer.instance.data.ContainsKey("need_to_get_alamo") && itemName == "Horse's Hoarse Throat Spray"))
+                    {
+                        MCommand cmd = new MCommand(MCommand.Op.MAPUNLOCK, [arg]);
+                        MScript script = new MScript("script_mapunlock", new Dictionary<string, string>());
+                        MScript.State state = script.NewState("state_mapunlock");
+                        state.AddCommand(cmd);
+                        state.Execute();
+                    }
+                    else {
+                        if (flagVal == "2")
+                        {
+                            MCommand cmd = new MCommand(MCommand.Op.MAPUNLOCK, [arg]);
+                            MScript script = new MScript("script_mapunlock", new Dictionary<string, string>());
+                            MScript.State state = script.NewState("state_mapunlock");
+                            state.AddCommand(cmd);
+                            state.Execute();
+                        }
+                    }
                     return true;
                 case "Ghostwood Visitor's ID": //These 2 cases for the Visitor ID and Permit are checking if the player has essentially chosent their name for the ID's when
                                                //leaving the family farm. If they havent done so yet the game still marks the items as recieved from the AP server, but dosent
@@ -841,7 +929,15 @@ namespace WOLAP
             new ArchipelagoItem("5000 Meat",["ap_currency1"]),
             new ArchipelagoItem("1000 Meat", ["ap_currency2"]),
             new ArchipelagoItem("100 Meat", ["ap_currency3"]),
-            new ArchipelagoItem("Stardust", ["potion_stardust"], sellWarning: true)
+            new ArchipelagoItem("Stardust", ["potion_stardust"], sellWarning: true),
+            new ArchipelagoItem("Progressive Region Unlock", []),
+            new ArchipelagoItem("Comfortable Saddle", ["region_b_unlocked"]),
+            new ArchipelagoItem("Horse's Nose Plugs", ["region_c_unlocked"]),
+            new ArchipelagoItem("Rubber Horse Shoes", ["region_d_unlocked"]),
+            new ArchipelagoItem("Horse's Anti-Neigh-Cromancy Amulet", ["region_e_unlocked"]),
+            new ArchipelagoItem("Horse's Cool Shades", ["region_f_unlocked"]),
+            new ArchipelagoItem("Horse's H.O.R.S.E Badge (Horses Organization of Real Safety Enthusiests)", ["region_g_unlocked"]),
+            new ArchipelagoItem("Horse's Hoarse Throat Spray", ["region_h_unlocked"])
         };
     }
 }
