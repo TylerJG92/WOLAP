@@ -41,6 +41,7 @@
 * Added a suprise in the end credits to give recognition to helpers.
 * Added dialog in the `Rail camp (west)` and at `Frisco` with your Pardner to remind you what your options were you chose in the yaml as your method.
 * Added 6 check locations for `Dirtwater Band` to recruit each member and to go play the bell in the dirtwater stage once they are all recruited.
+* Added Support for `Region Lock` in the clients code based on passed slot data.
 
 ## AP World Changes:
 
@@ -102,3 +103,8 @@
     * `Dirtwater Band - Recruit Guitar Man` added
     * `Dirtwater Band - Recruit Booper` added
     * `Dirtwater Band - Watch The Aristocrats Play (Ring The Bell)` added
+* Added `Region Lock` option to the Yaml, Players can choose between 3 options:
+    * `None` will not lock the regions
+    * `Progressive` will lock all regions except for A and Gun Manor, and they unlock in order (A->B->C->E->D->F->G->H) *It is intentional that C unlocks E*
+    * `Chaotic` All Regions except A and Gun Manor are locked and they can unlock randomly, once unlocked it will unlock a single map location in that region where you can go to wander/unlock other map points. All normal unlock routes to other regions need to be used still (I.E. Abandoned Pickle Factory still needs you to go to the dirtwater jail and use the poster)
+        * `Chaotic` has a Weight Range. The Higher the weight is the more likely that lower level regions will unlock first, the lower the weight is the more chaotic the changes are but may result in higher level regions unlocking sooner. Enemy Difficulty per region **HAS NOT** been adjusted, so unlocks in higher level regions from region A can be a problem sometimes.
