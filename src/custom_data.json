@@ -8576,7 +8576,7 @@
         ]
       ]
     },
-    "breadwood_dishguy": {
+    "breadwood_dishguy2": {
       "dw": [
         [
           "leftsay",
@@ -53959,7 +53959,7 @@
         ],
         [
           "if",
-          "!hasflag(map_breadwood) && (!hasflag(region_lock) || hasflag(region_d_unlocked))"
+          "!hasflag(map_breadwood) && hasflag(region_lock) && !hasflag(region_d_unlocked)"
         ],
         [
           "goto",
@@ -54483,7 +54483,7 @@
         ],
         [
           "if",
-          "hasflag(region_lock) && hasflag(mainquest)>20"
+          "hasflag(region_lock) && hasflag(mainquest)<20"
         ],
         [
           "goto",
@@ -57079,7 +57079,15 @@
       "start": [
         [
           "if",
-          "hasitem(elv_introitem) && !hasflag(map_professor) && (!hasflag(region_lock) || hasflag(region_b_unlocked))"
+          "hasitem(elv_introitem) && !hasflag(map_professor) && !hasflag(region_lock)"
+        ],
+        [
+          "goto",
+          "findperfessor"
+        ],
+        [
+          "if",
+          "hasitem(elv_introitem) && !hasflag(map_professor) && hasflag(region_lock) && hasflag(region_b_unlocked)"
         ],
         [
           "goto",
@@ -57610,7 +57618,15 @@
       "start": [
         [
           "if",
-          "hasitem(elv_introitem) && !hasflag(map_professor) && (!hasflag(region_lock) || hasflag(region_b_unlocked))"
+          "hasitem(elv_introitem) && !hasflag(map_professor) && !hasflag(region_lock)"
+        ],
+        [
+          "goto",
+          "findperfessor"
+        ],
+        [
+          "if",
+          "hasitem(elv_introitem) && !hasflag(map_professor) && hasflag(region_lock) && hasflag(region_b_unlocked)"
         ],
         [
           "goto",
@@ -57638,7 +57654,15 @@
       "start": [
         [
           "if",
-          "hasitem(elv_introitem) && !hasflag(map_professor) && (!hasflag(region_lock) || hasflag(region_b_unlocked))"
+          "hasitem(elv_introitem) && !hasflag(map_professor) && !hasflag(region_lock)"
+        ],
+        [
+          "goto",
+          "findperfessor"
+        ],
+        [
+          "if",
+          "hasitem(elv_introitem) && !hasflag(map_professor) && hasflag(region_lock) && hasflag(region_b_unlocked)"
         ],
         [
           "goto",
@@ -95548,11 +95572,19 @@
         ],
         [
           "if",
-          "hasflag(wander_sanity)"
+          "hasflag(wander_sanity) && !hasflag(already_got_ghost_trapper)"
         ],
         [
           "customcommand",
           "checklocation,Wander Sanity (Region H) - Ghost Trapper"
+        ],
+        [
+          "if",
+          "hasflag(wander_sanity) && !hasflag(already_got_ghost_trapper)"
+        ],
+        [
+          "addflag",
+          "already_got_ghost_trapper,1"
         ],
         [
           "if",
