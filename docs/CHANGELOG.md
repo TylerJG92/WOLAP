@@ -42,6 +42,11 @@
 * Added dialog in the `Rail camp (west)` and at `Frisco` with your Pardner to remind you what your options were you chose in the yaml as your method.
 * Added 6 check locations for `Dirtwater Band` to recruit each member and to go play the bell in the dirtwater stage once they are all recruited.
 * Added Support for `Region Lock` in the clients code based on passed slot data.
+* Added support for 7 new check locations for `Wander Sanity`: `Wander Sanity - Cultist Encounter {number} (Pale Horse)`, These checks will only be active in the world if the player selects the Pale Horse as their horse in the Yaml, This replaces the last known places to get the Necromancy Books within the game, now you can only get them via the randomization pool.
+* Moved **The Perfessor's House** from Region B to A to prevent Region Lock players from being able to access Region B too early, (for some reason the games code wouldn't allow disabling unlocking the map location when wandering Region A or C without doing this so it was the only option.)
+* Added new map location for if the player in `Region Lock` is able to get to `Railroad Camp (west)` before building the railroad, it now displays as `Giant Canyon` with a suiting map icon.
+* Added Rope to the shop in dirtwater to remove dependency on the `A Length of Rope` item in the Archipelago.
+* Fixed a bug that can sometimes cause any of the Saint Return items to dissapear after they have been returned, if the player fights the boss it is associated with after returning the item.
 
 ## AP World Changes:
 
@@ -108,3 +113,15 @@
     * `Progressive` will lock all regions except for A and Gun Manor, and they unlock in order (A->B->C->E->D->F->G->H) *It is intentional that C unlocks E*
     * `Chaotic` All Regions except A and Gun Manor are locked and they can unlock randomly, once unlocked it will unlock a single map location in that region where you can go to wander/unlock other map points. All normal unlock routes to other regions need to be used still (I.E. Abandoned Pickle Factory still needs you to go to the dirtwater jail and use the poster)
         * `Chaotic` has a Weight Range. The Higher the weight is the more likely that lower level regions will unlock first, the lower the weight is the more chaotic the changes are but may result in higher level regions unlocking sooner. Enemy Difficulty per region **HAS NOT** been adjusted, so unlocks in higher level regions from region A can be a problem sometimes.
+        * `Chaotic` Region Lock Item names are as follows:
+            * `Comfortable Saddle` will unlock Region B
+            * `Horse's Nose Plugs` will unlock Region C
+            * `Rubber Horse Shoes` will unlock Region D
+            * `Horse's Anti-Neigh-Cromancy Amulet` will unlock Region E
+            * `Horse's Cool Shades` will unlock Region F
+            * `Horse's H.O.R.S.E Badge (Horses Organization of Real Safety Enthusiests)` will unlock Region G
+            * `Horse's Hoarse Throat Spray` will unlock Region H
+    * DLC Enabled function will still work as before, accessable from Region A right at the begining of the game so if the ghost carrage is not randomized, you may need to go here very early and very unprepared.
+* Adjusted misc logic settings for better logic
+* Moved the Perfessors house in the Region Ref Table into Region A instead of B, no longer causing the Perfessors house to require the `Comfortable Saddle` to be considered in logic if Region Lock is selected in the Yaml.
+* Removed dependency of `A Length of Rope` for logic checks, they can be easily found wandering and I added more to the shop in dirtwater as well.

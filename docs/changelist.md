@@ -99,6 +99,7 @@ This list is subject to change.
   - These were mostly shop items, especially cases where some shops would randomly add one of a selection of tools to their inventory on subsequent days/visits
   - Once you receive a breakable tool from the item pool (e.g. a pickaxe or shovel), it will also become available for purchase from Dirtwater Mercantile, so if you don't have Unbreakable Tools enabled you can get another one there if necessary
 - Lost Dutch Oven Mine is now discoverable via wandering in Region C for better logic.
+- **The Perfessor's** house has been moved from Region B to Region A since I (TylerJG92) was unable to find out why getting the strange stone arrow always triggered the map location to unlock regardless of what flag options are on the player. This is to allow for those playing with Region Lock to not be able to access Region B too early.
 
 ## Random Encounters (Wander Sanity)
 >NOTE: Wander Sanity changes most of these back to vanilla if turned off.

@@ -183,15 +183,8 @@ namespace WOLAP
                 service = Session.CreateDeathLinkService();
                 IsDeathLinkServiceCreated = true;
                 service.OnDeathLinkReceived += (dLHelper) => {
-                    WolapPlugin.Log.LogInfo("Death Recieved, checking if our game sent it.");
-                    if(dLHelper.Source == slot)
-                    {
-                        WolapPlugin.Log.LogInfo("Our game sent the deathlink, not queueing");
-                    }
-                    else{
-                        WolapPlugin.Log.LogInfo($"Sent by {dLHelper.Source}, queueing Deathlink");
-                        incomingDeathLink.Enqueue(dLHelper);
-                    }
+                    WolapPlugin.Log.LogInfo($"Death Recieved, sent by {dLHelper.Source}, queueing Deathlink.");                    
+                    incomingDeathLink.Enqueue(dLHelper);
                 };
             }
         }
@@ -343,7 +336,14 @@ namespace WOLAP
         private bool CanDeathlinkBeGiven()
         {
             string name = WestOfLoathing.instance.state_machine.state.name;
-            return name != null && !dontSendDeathlinks.Contains(name) && !ClockState.IsPaused() && !waaToNotSendDeathLinks.Contains(Waa.instance.waaid) && !IsInADeathLink;
+            return name != null && 
+                !dontSendDeathlinks.Contains(name) && 
+                !ClockState.IsPaused() && 
+                !waaToNotSendDeathLinks.Contains(Waa.instance.waaid) && 
+                !IsInADeathLink && 
+                !Waa.instance.isLoadingOrGoingToLoad && 
+                !MCommand.isCombatGoingOn &&
+                string.IsNullOrEmpty(Waa.scriptRunAfterTransition);
         }
 
         //private void FlagHandlingFromSlotDataUpdate()//leaving here for now, might have more features that will use this in the future.
@@ -422,9 +422,16 @@ namespace WOLAP
 
         public void HandleSendingDeathlinks(string dlCause)
         {
-            string cause = slot + " " + dlCause;
-            DeathLink send = new DeathLink(slot, cause);
-            service.SendDeathLink(send);
+            if(MPlayer.instance.GetBool(Constants.DeathlinkEnabled)){
+                string cause = slot + " " + dlCause;
+                DeathLink send = new DeathLink(slot, cause);
+                Session.Say($"{cause}");
+                service.SendDeathLink(send);
+            }
+            else
+            {
+                WolapPlugin.Log.LogWarning("DeathLink is not active, not sending to the server");
+            }
         }
 
         private bool IsGameComplete()

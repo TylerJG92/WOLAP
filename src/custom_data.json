@@ -344,6 +344,7 @@
       "shaggydogcave: 4220,5670,shaggydogcave,mapicon_cave,Shaggy Dog Cave,a",
       "buttonwillowstore: 5600,4350,buttonwillowstore,mapicon_house3,Buttonwillow's Store,a",
       "tannery: 4520,5220,tannery,mapicon_factory,Danny's Tannery,a",
+      "professor: 5675,3700,professor,mapicon_house2,The Perfessor's House,a",
       "railcamp: 4390,3300,railcamp,mapicon_railcamp,Railroad Camp,b",
       "railcamp_finished: 4390,3300,railcamp_finished,mapicon_oldrailcamp,Old Railroad Camp,b",
       "goblin1: 5000,3450,goblin1,mapicon_gulch,Gustavson Gulch,b",
@@ -352,7 +353,6 @@
       "clowncamp: 4260,2070,clowncamp,mapicon_campsite,Clown Campsite,b",
       "ranch3: 4660,2700,ranch3,mapicon_ranch,Butterfield Ranch,b",
       "mine2: 4230,2620,mine2,mapicon_mine,Kaye Ridge Mine,b",
-      "professor: 5600,3250,professor,mapicon_house2,The Perfessor's House,b",
       "bigapple: 5110,1840,bigapple,mapicon_bigapple,The Big Apple,b",
       "snakespring: 5700,2550,snakespring,mapicon_spring,Snake Spring,b",
       "dynamitedans: 5200,2650,dynamitedans,mapicon_stand,Dynamite Dan's,b",
@@ -385,6 +385,7 @@
       "ranch6: 2680,3700,ranch6,mapicon_ranch,Hellstrom Ranch,e",
       "mine5: 3620,2730,mine5,mapicon_mine,Soupstock Lode,e",
       "westpole: 3072,3072,westpole,mapicon_westpole,The West Pole,e",
+      "railcamp2_before: 2550,3100,railcamp2_before,mapicon_gulch,Giant Canyon,e",
       "railcamp2: 2550,3100,railcamp2,mapicon_railcamp,Railroad Camp,e",
       "railcamp2_finished: 2550,3100,railcamp2_finished,mapicon_oldrailcamp,Old Railroad Camp,e",
       "fort4: 3600,4380,fort4,mapicon_fort,Fort Memoriam,f",
@@ -9729,6 +9730,10 @@
           "xpreward_c*3"
         ],
         [
+          "if",
+          "!hasflag(cemetery2_saint2)"
+        ],
+        [
           "addflag",
           "cemetery2_saint2"
         ],
@@ -10040,6 +10045,10 @@
           "xpreward_c*3"
         ],
         [
+          "if",
+          "!hasflag(cemetery2_saint3)"
+        ],
+        [
           "addflag",
           "cemetery2_saint3"
         ],
@@ -10305,6 +10314,10 @@
         [
           "addxp",
           "xpreward_c*3"
+        ],
+        [
+          "if",
+          "!hasflag(cemetery2_saint1)"
         ],
         [
           "addflag",
@@ -23056,6 +23069,10 @@
         [
           "addnpcstoreitem",
           "dirtwatergeneral,combat_kerosene,4"
+        ],
+        [
+          "addnpcstoreitem",
+          "dirtwatergeneral,rope,rand(1,1,1,1,2,2,3,3,3,3,4,4,5)"
         ],
         [
           "if",
@@ -53486,6 +53503,14 @@
         ],
         [
           "if",
+          "hasflag(map_railcamp2_before)"
+        ],
+        [
+          "delflag",
+          "map_railcamp2_before"
+        ],
+        [
+          "if",
           "!hasflag(region_lock) || hasflag(region_e_unlocked)"
         ],
         [
@@ -53548,115 +53573,6 @@
           "option",
           "doneleave",
           "Sigh"
-        ]
-      ]
-    },
-    "railcamp_passengerchatter2": {
-      "start": [
-        [
-          "if",
-          "hasflag(region_lock) && !hasflag(mainquest)>=20"
-        ],
-        [
-          "goto",
-          "dont_show"
-        ],
-        [
-          "if",
-          "hasflag(mainquest)==5"
-        ],
-        [
-          "changewaaproperty",
-          "music,music_adventure_but_quieter"
-        ],
-        [
-          "if",
-          "!hasstate(togg)"
-        ],
-        [
-          "addstate",
-          "togg,0"
-        ],
-        [
-          "if",
-          "$togg$>0"
-        ],
-        [
-          "goto",
-          "reply"
-        ],
-        [
-          "else",
-          ""
-        ],
-        [
-          "addstate",
-          "togg,1"
-        ],
-        [
-          "addstate",
-          "xroll,=rand(1,4)"
-        ],
-        [
-          "addstate",
-          "xroll,2"
-        ],
-        [
-          "if",
-          "$xroll$==1"
-        ],
-        [
-          "addstate",
-          "xpos,150"
-        ],
-        [
-          "if",
-          "$xroll$==2"
-        ],
-        [
-          "addstate",
-          "xpos,245"
-        ],
-        [
-          "if",
-          "$xroll$==3"
-        ],
-        [
-          "addstate",
-          "xpos,350"
-        ],
-        [
-          "if",
-          "$xroll$==4"
-        ],
-        [
-          "addstate",
-          "xpos,450"
-        ],
-        [
-          "queue",
-          4000.0
-        ],
-        [
-          "speechbubble",
-          "car1,$xpos$,160",
-          "%railcamp_arewethereyet%"
-        ],
-        [
-          "queue",
-          3000.0
-        ],
-        [
-          "runscript",
-          "railcamp_passengerchatter"
-        ],
-        [
-          "exit"
-        ]
-      ],
-      "dont_show": [
-        [
-          "exit"
         ]
       ]
     },
@@ -53959,7 +53875,7 @@
         ],
         [
           "if",
-          "!hasflag(map_breadwood) && hasflag(region_lock) && !hasflag(region_d_unlocked)"
+          "!hasflag(map_breadwood) && (!hasflag(region_lock) || hasflag(region_d_unlocked))"
         ],
         [
           "goto",
@@ -57079,15 +56995,7 @@
       "start": [
         [
           "if",
-          "hasitem(elv_introitem) && !hasflag(map_professor) && !hasflag(region_lock)"
-        ],
-        [
-          "goto",
-          "findperfessor"
-        ],
-        [
-          "if",
-          "hasitem(elv_introitem) && !hasflag(map_professor) && hasflag(region_lock) && hasflag(region_b_unlocked)"
+          "hasitem(elv_introitem) && !hasflag(map_professor)"
         ],
         [
           "goto",
@@ -57618,15 +57526,7 @@
       "start": [
         [
           "if",
-          "hasitem(elv_introitem) && !hasflag(map_professor) && !hasflag(region_lock)"
-        ],
-        [
-          "goto",
-          "findperfessor"
-        ],
-        [
-          "if",
-          "hasitem(elv_introitem) && !hasflag(map_professor) && hasflag(region_lock) && hasflag(region_b_unlocked)"
+          "hasitem(elv_introitem) && !hasflag(map_professor)"
         ],
         [
           "goto",
@@ -57654,15 +57554,7 @@
       "start": [
         [
           "if",
-          "hasitem(elv_introitem) && !hasflag(map_professor) && !hasflag(region_lock)"
-        ],
-        [
-          "goto",
-          "findperfessor"
-        ],
-        [
-          "if",
-          "hasitem(elv_introitem) && !hasflag(map_professor) && hasflag(region_lock) && hasflag(region_b_unlocked)"
+          "hasitem(elv_introitem) && !hasflag(map_professor)"
         ],
         [
           "goto",
@@ -70812,6 +70704,462 @@
       ]
     },
     "re_cultistsa": {
+      "fight": [
+        [
+          "initfight",
+          "c_desert"
+        ],
+        [
+          "addcombatant",
+          "14,a_genericskeleton_muscle"
+        ],
+        [
+          "removecombatantproperty",
+          "14,hat"
+        ],
+        [
+          "removecombatantproperty",
+          "14,backhand"
+        ],
+        [
+          "addcombatantproperty",
+          "14,meleeanim,kick"
+        ],
+        [
+          "addcombatantproperty",
+          "14,meleedistance,70"
+        ],
+        [
+          "addcombatant",
+          "18,a_cultist"
+        ],
+        [
+          "if",
+          "hasflag(wander_sanity)"
+        ],
+        [
+          "winfight",
+          "win2"
+        ],
+        [
+          "else",
+          ""
+        ],
+        [
+          "winfight",
+          "win"
+        ],
+        [
+          "losefight",
+          "lose"
+        ],
+        [
+          "startfight"
+        ],
+        [
+          "exit"
+        ]
+      ],
+      "win": [
+        [
+          "addstate",
+          "winbutton,Hooray!"
+        ],
+        [
+          "say",
+          "You beat the heck out of that cultist. Fortunately for him, there's a handy supply of unbroken bones available. Unfortunately for him, you've yoinked his bones manual or whatever this is."
+        ],
+        [
+          "addxp",
+          "@xpreward_a@*2"
+        ],
+        [
+          "addmeat",
+          "50"
+        ],
+        [
+          "say",
+          "Dang the manual seems to be hollow on the inside and it was actually used to store Meat!"
+        ],
+        [
+          "if",
+          "hasflag(bridge_quest_enabled) && hasflag(necro_bridge_enabled) && (!hasflag(questforbridgecomplete_book || hasflag(questforbridgecomplete_book)<=7)"
+        ],
+        [
+          "incflag",
+          "questforbridgecomplete_book"
+        ],
+        [
+          "if",
+          "itemroll(50)"
+        ],
+        [
+          "additem",
+          "bone"
+        ],
+        [
+          "addstate",
+          "winbutton,Nice job"
+        ],
+        [
+          "incflag",
+          "ending_fightswon"
+        ],
+        [
+          "if",
+          "hasflag(cowfight)"
+        ],
+        [
+          "incflag",
+          "ending_cowskilled,hasflag(cowfight)"
+        ],
+        [
+          "if",
+          "hasflag(undeadfight)"
+        ],
+        [
+          "incflag",
+          "ending_undeadkilled,hasflag(undeadfight)"
+        ],
+        [
+          "if",
+          "!susie"
+        ],
+        [
+          "goto",
+          "aftersusie"
+        ],
+        [
+          "if",
+          "!hasflag(cowfight)"
+        ],
+        [
+          "goto",
+          "aftersusie"
+        ],
+        [
+          "incflag",
+          "susie_xp,hasflag(cowfight)"
+        ],
+        [
+          "addstate",
+          "rankup,0"
+        ],
+        [
+          "say",
+          "%pardner_susienotch%"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=1 && hasflag(pardnerrank)<2"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=4 && hasflag(pardnerrank)<3"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=8 && hasflag(pardnerrank)<4"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=15 && hasflag(pardnerrank)<5"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=25 && hasflag(pardnerrank)<6"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=40 && hasflag(pardnerrank)<7"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=60 && hasflag(pardnerrank)<8"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "$rankup$==0"
+        ],
+        [
+          "goto",
+          "aftersusie"
+        ],
+        [
+          "incflag",
+          "pardnerrank,1"
+        ],
+        [
+          "say",
+          "Cow-hate flashes in her eyes.  Her resolve intensifies."
+        ],
+        [
+          "say",
+          "<b>Susie has become stronger!</b>"
+        ],
+        [
+          "addstate",
+          "winbutton,Way to go!"
+        ],
+        [
+          "goto",
+          "aftersusie"
+        ]
+      ],
+      "win2": [
+        [
+          "addstate",
+          "winbutton,Hooray!"
+        ],
+        [
+          "say",
+          "You beat the heck out of that cultist. Fortunately for him, there's a handy supply of unbroken bones available. Unfortunately for him, you've yoinked his bones manual or whatever this is."
+        ],
+        [
+          "addxp",
+          "@xpreward_a@*2"
+        ],
+        [
+          "incflag",
+          "ph_ws_check"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==1"
+        ],
+        [
+          "customcommand",
+          "checklocation,Wander Sanity (Region A) - Cultists Encounter 1 (Pale Horse)"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==2"
+        ],
+        [
+          "customcommand",
+          "checklocation,Wander Sanity (Region A) - Cultists Encounter 2 (Pale Horse)"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==3"
+        ],
+        [
+          "customcommand",
+          "checklocation,Wander Sanity (Region A) - Cultists Encounter 3 (Pale Horse)"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==4"
+        ],
+        [
+          "customcommand",
+          "checklocation,Wander Sanity (Region A) - Cultists Encounter 4 (Pale Horse)"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==5"
+        ],
+        [
+          "customcommand",
+          "checklocation,Wander Sanity (Region A) - Cultists Encounter 5 (Pale Horse)"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==6"
+        ],
+        [
+          "customcommand",
+          "checklocation,Wander Sanity (Region A) - Cultists Encounter 6 (Pale Horse)"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==7"
+        ],
+        [
+          "customcommand",
+          "checklocation,Wander Sanity (Region A) - Cultists Encounter 7 (Pale Horse)"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)>7"
+        ],
+        [
+          "say",
+          "Oh, I guess that thing I said was a book was actually just a book-shaped rock wrapped in leather.  My mistake."
+        ],
+        [
+          "if",
+          "itemroll(50)"
+        ],
+        [
+          "additem",
+          "bone"
+        ],
+        [
+          "addstate",
+          "winbutton,Nice job"
+        ],
+        [
+          "incflag",
+          "ending_fightswon"
+        ],
+        [
+          "if",
+          "hasflag(cowfight)"
+        ],
+        [
+          "incflag",
+          "ending_cowskilled,hasflag(cowfight)"
+        ],
+        [
+          "if",
+          "hasflag(undeadfight)"
+        ],
+        [
+          "incflag",
+          "ending_undeadkilled,hasflag(undeadfight)"
+        ],
+        [
+          "if",
+          "!susie"
+        ],
+        [
+          "goto",
+          "aftersusie"
+        ],
+        [
+          "if",
+          "!hasflag(cowfight)"
+        ],
+        [
+          "goto",
+          "aftersusie"
+        ],
+        [
+          "incflag",
+          "susie_xp,hasflag(cowfight)"
+        ],
+        [
+          "addstate",
+          "rankup,0"
+        ],
+        [
+          "say",
+          "%pardner_susienotch%"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=1 && hasflag(pardnerrank)<2"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=4 && hasflag(pardnerrank)<3"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=8 && hasflag(pardnerrank)<4"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=15 && hasflag(pardnerrank)<5"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=25 && hasflag(pardnerrank)<6"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=40 && hasflag(pardnerrank)<7"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "hasflag(susie_xp)>=60 && hasflag(pardnerrank)<8"
+        ],
+        [
+          "addstate",
+          "rankup,1"
+        ],
+        [
+          "if",
+          "$rankup$==0"
+        ],
+        [
+          "goto",
+          "aftersusie"
+        ],
+        [
+          "incflag",
+          "pardnerrank,1"
+        ],
+        [
+          "say",
+          "Cow-hate flashes in her eyes.  Her resolve intensifies."
+        ],
+        [
+          "say",
+          "<b>Susie has become stronger!</b>"
+        ],
+        [
+          "addstate",
+          "winbutton,Way to go!"
+        ],
+        [
+          "goto",
+          "aftersusie"
+        ]
+      ],
       "lose": [
         [
           "say",
@@ -70876,6 +71224,70 @@
         [
           "delflag",
           "gaveup"
+        ],
+        [
+          "if",
+          "hasflag(wander_sanity)"
+        ],
+        [
+          "incflag",
+          "ph_ws_check"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==1"
+        ],
+        [
+          "customcommand",
+          "misspoint,Wander Sanity (Region A) - Cultists Encounter 1 (Pale Horse)"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==2"
+        ],
+        [
+          "customcommand",
+          "misspoint,Wander Sanity (Region A) - Cultists Encounter 2 (Pale Horse)"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==3"
+        ],
+        [
+          "customcommand",
+          "misspoint,Wander Sanity (Region A) - Cultists Encounter 3 (Pale Horse)"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==4"
+        ],
+        [
+          "customcommand",
+          "misspoint,Wander Sanity (Region A) - Cultists Encounter 4 (Pale Horse)"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==5"
+        ],
+        [
+          "customcommand",
+          "misspoint,Wander Sanity (Region A) - Cultists Encounter 5 (Pale Horse)"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==6"
+        ],
+        [
+          "customcommand",
+          "misspoint,Wander Sanity (Region A) - Cultists Encounter 6 (Pale Horse)"
+        ],
+        [
+          "if",
+          "hasflag(ph_ws_check)==7"
+        ],
+        [
+          "customcommand",
+          "misspoint,Wander Sanity (Region A) - Cultists Encounter 7 (Pale Horse)"
         ],
         [
           "customcommand",
@@ -105791,6 +106203,166 @@
       },
       "parentwaa": "ranch6"
     },
+    "railcamp2_before": {
+      "name": "The Giant Canyonside",
+      "width": "2.500",
+      "ground": null,
+      "sky": "",
+      "startxy": "2222,50",
+      "parallax1": "bg_pines4,bg_pines3,bg_pines2,bg_pines1",
+      "parallax2": "bg_mountain4,bg_flat1,bg_monument,bg_flat1,bg_mountain1,bg_mountain3,bg_mountain2,bg_flat1,bg_flat1,bg_flat1,bg_flat1,bg_mountain4,bg_flat1,bg_flat1,bg_flat1",
+      "horizon": "horizonline1",
+      "groundtexture": "floor_dirt1",
+      "music": "music_moseyin",
+      "ambientsound1": "desert_ambience_loop",
+      "ambientvolume1": ".23",
+      "onenter": "",
+      "basewaa": "railcamp2",
+      "elements": {
+        "agave1": {
+          "asset": "choadcactus1",
+          "usedasset": null,
+          "x": 1484.0,
+          "z": 31.0,
+          "height": 297.0,
+          "width": 129.0,
+          "condition": "",
+          "script": "cactusprick",
+          "proximity": 0.0
+        },
+        "agave2": {
+          "asset": "choadcactus2",
+          "usedasset": null,
+          "x": 1867.0,
+          "z": 108.0,
+          "height": 314.0,
+          "width": 153.0,
+          "condition": "",
+          "script": "cactusprick",
+          "proximity": 0.0,
+          "flip": 1.0
+        },
+        "cactus1": {
+          "asset": "choadcactus1",
+          "usedasset": null,
+          "x": 51.0,
+          "z": 23.0,
+          "height": 297.0,
+          "width": 129.0,
+          "condition": "",
+          "script": "cactusprick",
+          "proximity": 0.0,
+          "flip": 1.0
+        },
+        "cactus3": {
+          "asset": "choadcactus3",
+          "usedasset": null,
+          "x": 2109.0,
+          "z": 23.0,
+          "height": 316.0,
+          "width": 156.0,
+          "condition": "",
+          "script": "cactusprick",
+          "proximity": 0.0,
+          "flip": 1.0
+        },
+        "cactus4": {
+          "asset": "choadcactus4",
+          "usedasset": null,
+          "x": 688.0,
+          "z": 249.0,
+          "height": 346.0,
+          "width": 213.0,
+          "condition": "",
+          "script": "cactusprick",
+          "proximity": 0.0,
+          "flip": 1.0,
+          "floatheight": 1.0
+        },
+        "horse": {
+          "asset": "horse",
+          "usedasset": null,
+          "x": 2417.0,
+          "z": 17.0,
+          "height": 0.0,
+          "width": 0.0,
+          "condition": "",
+          "script": "horse",
+          "proximity": 0.0,
+          "flip": 1.0
+        },
+        "leftcollider": {
+          "asset": "none",
+          "usedasset": null,
+          "x": 0.0,
+          "z": 156.0,
+          "height": 100.0,
+          "width": 300.0,
+          "condition": "hasflag(mainquest)<23",
+          "script": "autoscript__railcamp2__leftcollider__popup",
+          "proximity": 0.0,
+          "extendback": 1.0,
+          "noclip": 1.0
+        },
+        "pardner": {
+          "asset": "person",
+          "usedasset": null,
+          "x": 2333.0,
+          "z": 81.0,
+          "height": 0.0,
+          "width": 0.0,
+          "condition": "",
+          "script": "pardner",
+          "proximity": 0.0,
+          "flip": 1.0
+        },
+        "rocks1": {
+          "asset": "rocks3",
+          "usedasset": null,
+          "x": 146.0,
+          "z": 126.0,
+          "height": 105.0,
+          "width": 214.0,
+          "condition": "",
+          "script": "",
+          "proximity": 0.0
+        },
+        "telescope": {
+          "asset": "paytelescope",
+          "usedasset": null,
+          "x": 335.0,
+          "z": 250.0,
+          "height": 0.0,
+          "width": 0.0,
+          "condition": "",
+          "script": "railcamp2_telescope",
+          "proximity": 0.0
+        },
+        "weed1": {
+          "asset": "weed2",
+          "usedasset": null,
+          "x": 396.0,
+          "z": 24.0,
+          "height": 222.0,
+          "width": 196.0,
+          "condition": "",
+          "script": "",
+          "proximity": 0.0
+        },
+        "weed2": {
+          "asset": "weed11",
+          "usedasset": null,
+          "x": 1032.0,
+          "z": 116.0,
+          "height": 147.0,
+          "width": 79.0,
+          "condition": "",
+          "script": "",
+          "proximity": 0.0
+        }
+      },
+      "parentwaa": "railcamp2"
+    },
     "railcamp2": {
       "name": "The Manifest Destiny Railroad Company Camp (Canyonside)",
       "width": "2.500",
@@ -105804,7 +106376,7 @@
       "music": "music_moseyin",
       "ambientsound1": "desert_ambience_loop",
       "ambientvolume1": ".23",
-      "onenter": "railcamp_passengerchatter2",
+      "onenter": "railcamp_passengerchatter",
       "basewaa": "railcamp2",
       "elements": {
         "agave1": {
@@ -105874,7 +106446,7 @@
           "z": 199.0,
           "height": 0.0,
           "width": 0.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "",
           "proximity": 0.0,
           "extendback": 1.0
@@ -105886,7 +106458,7 @@
           "z": 200.0,
           "height": 0.0,
           "width": 0.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "",
           "proximity": 0.0,
           "extendback": 1.0
@@ -105910,7 +106482,7 @@
           "z": 27.0,
           "height": 0.0,
           "width": 0.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "autoscript__railcamp2__lazyworker1__popup",
           "proximity": 0.0,
           "prefab": "human_template",
@@ -105930,7 +106502,7 @@
           "z": 71.0,
           "height": 291.0,
           "width": 116.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "railcamp2_jellybeanguy",
           "proximity": 0.0,
           "prefab": "human_template",
@@ -105946,7 +106518,7 @@
           "z": 12.0,
           "height": 291.0,
           "width": 116.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "autoscript__railcamp2__lazyworker3__popup",
           "proximity": 0.0,
           "prefab": "human_template",
@@ -105977,7 +106549,7 @@
           "z": 200.0,
           "height": 0.0,
           "width": 0.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "railcamp_locomotive",
           "proximity": 0.0,
           "extendback": 1.0
@@ -106012,7 +106584,7 @@
           "z": 198.0,
           "height": 0.0,
           "width": 0.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "railcamp2_bridgebill",
           "proximity": 0.0,
           "flip": 1.0,
@@ -106041,7 +106613,7 @@
           "z": 180.0,
           "height": 162.0,
           "width": 1255.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "",
           "proximity": 0.0,
           "floordecal": 1.0
@@ -106053,7 +106625,7 @@
           "z": 180.0,
           "height": 162.0,
           "width": 1255.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "",
           "proximity": 0.0,
           "floordecal": 1.0
@@ -106065,7 +106637,7 @@
           "z": 180.0,
           "height": 162.0,
           "width": 1255.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "",
           "proximity": 0.0,
           "floordecal": 1.0
@@ -106077,7 +106649,7 @@
           "z": 180.0,
           "height": 162.0,
           "width": 1255.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "",
           "proximity": 0.0,
           "floordecal": 1.0
@@ -106089,7 +106661,7 @@
           "z": 180.0,
           "height": 162.0,
           "width": 1255.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "",
           "proximity": 0.0,
           "floordecal": 1.0
@@ -106101,7 +106673,7 @@
           "z": 180.0,
           "height": 162.0,
           "width": 1255.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "",
           "proximity": 0.0,
           "floordecal": 1.0
@@ -106135,7 +106707,7 @@
           "z": 250.0,
           "height": 0.0,
           "width": 0.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "",
           "proximity": 0.0,
           "extendback": 1.0
@@ -106147,7 +106719,7 @@
           "z": 250.0,
           "height": 0.0,
           "width": 0.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "",
           "proximity": 0.0,
           "extendback": 1.0
@@ -106159,7 +106731,7 @@
           "z": 250.0,
           "height": 0.0,
           "width": 0.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "",
           "proximity": 0.0,
           "extendback": 1.0
@@ -106171,7 +106743,7 @@
           "z": 250.0,
           "height": 0.0,
           "width": 0.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "",
           "proximity": 0.0,
           "extendback": 1.0
@@ -106183,7 +106755,7 @@
           "z": 250.0,
           "height": 373.0,
           "width": 1567.0,
-          "condition": "!hasflag(region_lock) || hasflag(mainquest)>=20",
+          "condition": "",
           "script": "",
           "proximity": 0.0,
           "extendback": 1.0

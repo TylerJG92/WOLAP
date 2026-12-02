@@ -23,7 +23,7 @@ namespace WOLAP
           {"region_b_unlocked", "railcamp,Railroad Camp"},
           {"region_c_unlocked", "fort2,Fort Alldead"},
           {"region_d_unlocked", "breadwood,Breadwood"},
-          {"region_e_unlocked", "railcamp2,Railroad Camp"},
+          {"region_e_unlocked", "railcamp2_before,Giant Canyon"},
           {"region_f_unlocked", "roybean,Roy Bean's House"},
           {"region_g_unlocked", "frisco,Frisco"},
           {"region_h_unlocked", "fort7,Alamo Rent-A-Mule"}
@@ -220,16 +220,16 @@ namespace WOLAP
                     jellyFound++;
                     MPlayer.instance.data[Constants.JellybeanCountFlag] = jellyFound.ToString();
                     return jelResult;
-                case "Progressive Region Unlock":
-                    bool regResult = ProcessItem(regionUnlocks[regionsFound]);
-                    regionsFound++;
-                    MPlayer.instance.data[Constants.RegionLockCountFlag] = regionsFound.ToString();
-                    return regResult;
                 case "Ghost Coach To Gun Manor":
                     WolapPlugin.UIManager.RcvItemQueue.Enqueue(new UIManager.ReceivedID(item.IDs[0], 1));
                     WolapPlugin.Log.LogInfo("Enabling Gun Manor coach in Dirtwater.");
                     //Don't actually need to do anything here, can just use the generic received_item_{} flag as a condition for the coach to appear
                     return true;
+                case "Progressive Region Unlock":
+                    bool regResult = ProcessItem(regionUnlocks[regionsFound]);
+                    regionsFound++;
+                    MPlayer.instance.data[Constants.RegionLockCountFlag] = regionsFound.ToString();
+                    return regResult;
                 case "Comfortable Saddle":
                 case "Horse's Nose Plugs":
                 case "Rubber Horse Shoes":
@@ -251,8 +251,15 @@ namespace WOLAP
                         state.AddCommand(cmd);
                         state.Execute();
                     }
-                    if ((itemName == "Comfortable Saddle") | 
-                    (MPlayer.instance.data.ContainsKey("need_to_get_railcamp2") && itemName == "Horse's Anti-Neigh-Cromancy Amulet") | 
+                    if (MPlayer.instance.data.ContainsKey("need_to_get_railcamp2") && itemName == "Horse's Anti-Neigh-Cromancy Amulet")
+                    {
+                        MCommand cmd = new MCommand(MCommand.Op.MAPUNLOCK, ["railcamp2,Railroad Camp"]);
+                        MScript script = new MScript("script_mapunlock", new Dictionary<string, string>());
+                        MScript.State state = script.NewState("state_mapunlock");
+                        state.AddCommand(cmd);
+                        state.Execute();
+                    }
+                    if ((itemName == "Comfortable Saddle") |  
                     (MPlayer.instance.data.ContainsKey("need_late_breadwood") && itemName == "Rubber Horse Shoes") | 
                     (MPlayer.instance.data.ContainsKey("need_to_get_frisco") && itemName == "Horse's H.O.R.S.E Badge (Horses Organization of Real Safety Enthusiests)") |
                     (MPlayer.instance.data.ContainsKey("need_to_get_alamo") && itemName == "Horse's Hoarse Throat Spray"))
