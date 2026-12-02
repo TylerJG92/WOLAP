@@ -140,9 +140,11 @@ namespace WOLAP
 
                 WolapPlugin.Log.LogInfo($"Scouting location {locationName}");
                 var locationId = ap.Session.Locations.GetLocationIdFromName(ap.Session.ConnectionInfo.Game, locationName);
-                ap.Session.Locations.ScoutLocationsAsync([locationId]).ContinueWith(locationInfoPacket =>
+                var scoutedItemInfo = ap.Session.Locations.ScoutLocationsAsync([locationId]);
+                bool isInjectable = scoutedItemInfo.Wait(TimeSpan.FromSeconds(5));
+                if (isInjectable)
                 {
-                    foreach (ItemInfo itemInfo in locationInfoPacket.Result.Values)
+                    foreach (ItemInfo itemInfo in scoutedItemInfo.Result.Values)
                     {
                         OptionsIconAndSay itemRow = UnityEngine.Object.Instantiate<OptionsIconAndSay>(addItemPrefab);
                         itemRow.textFormat = "You found an item: <b>{0}</b>";
@@ -155,7 +157,42 @@ namespace WOLAP
                         traverse.Method("AddContent", [typeof(Component), typeof(OptionsContentBlock.Side)]).GetValue([itemRow, OptionsContentBlock.Side.None]);
                         traverse.Method("CompAddStuff", [typeof(Component)]).GetValue<Component>([itemRow]);
                     }
-                }).Wait(TimeSpan.FromSeconds(5));
+                }
+                else
+                {
+                    WolapPlugin.Log.LogWarning("Unable to scout object in time, sending to a different dialog box.");
+                    OptionsIconAndSay itemRow = UnityEngine.Object.Instantiate<OptionsIconAndSay>(addItemPrefab);
+                    itemRow.textFormat = "You found an item: <b>{0}</b>";
+                    itemRow.textInsert = "Unfortunately the information didn't load in time.";
+                    itemRow.textInsert = "It will continue to load and give you a new popup later.";
+                    
+                    traverse.Method("AddContent", [typeof(Component), typeof(OptionsContentBlock.Side)]).GetValue([itemRow, OptionsContentBlock.Side.None]);
+                    traverse.Method("CompAddStuff", [typeof(Component)]).GetValue<Component>([itemRow]);
+
+                    scoutedItemInfo.ContinueWith(locationInfoPacket =>
+                    {
+                        foreach (ItemInfo itemInfo in locationInfoPacket.Result.Values)
+                        {
+                            
+                        }
+                    });
+                }
+                //ap.Session.Locations.ScoutLocationsAsync([locationId]).ContinueWith(locationInfoPacket =>
+                //{
+                    //foreach (ItemInfo itemInfo in locationInfoPacket.Result.Values)
+                    //{
+                       // OptionsIconAndSay itemRow = UnityEngine.Object.Instantiate<OptionsIconAndSay>(addItemPrefab);
+                        //itemRow.textFormat = "You found an item: <b>{0}</b>";
+                        //itemRow.textInsert = itemInfo.ItemDisplayName;
+                        //itemRow.tooltipText = $"Sent to: {itemInfo.Player.Name}";
+                        //itemRow.icon = SpriteLoader.SpriteForName("icon_archipelagopow");
+
+                        //WolapPlugin.Log.LogInfo($"Sent item {itemInfo.ItemDisplayName} to player {itemInfo.Player.Name}");
+
+                        //traverse.Method("AddContent", [typeof(Component), typeof(OptionsContentBlock.Side)]).GetValue([itemRow, OptionsContentBlock.Side.None]);
+                        //traverse.Method("CompAddStuff", [typeof(Component)]).GetValue<Component>([itemRow]);
+                    //}
+                //}).Wait(TimeSpan.FromSeconds(5));
             }
         }
 
