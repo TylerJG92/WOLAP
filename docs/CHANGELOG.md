@@ -1,0 +1,1 @@
+# Changelog for WOLAP v1.0.0
