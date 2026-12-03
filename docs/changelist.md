@@ -23,6 +23,11 @@ This list is subject to change.
 - In the base game there are many, many item drops that can easily be missed and permanently locked out of.  Where possible these have been tweaked to be *less* missable, but it's not reasonable to make it impossible in all cases.  A system has been implemented so that completely missed checks can later be purchased from a shop.
   - The checks that are missed are now sent to the Dirtwater Bartender in **The Jewel Saloon**
 - Emperor Norton can now be skipped over in the event you are not ready to face him or counter the ant-eye virus.
+- Yaml options are now required for what method you would like to do to beat the game (Bridge Method and Norton Method), only the selected options will work for progressing the main quest
+- Region locking is now an option in the Yaml.
+  - None will give normal unlock to regions as it has been.
+  - Progressive will now give you a region by region unlock and you will not be able to access any of the map locations within a given region without its progressive unlock. Regions unlock in this order A (start) + DLC if enabled -> B -> C -> E -> D -> F -> G -> H
+  - Chaotic unlocks regions at random, No longer will you be able to go to a region normally, instead you will need the specific unlock for your horse and as soon as you get it 1 map location will unlock from that region. All normal routes to get to locations are maintained (EI Abandoned Pickle Factory you need to read the wanted poster in the dirtwater jail) with the exception of you will need to go to the unlock point After the region unlocks. Also Frisco is unlockable early but you will still need to complete the main quest to goal the game.
 
 ## Your Family's Farm (Starting Zone)
 - The gifts you receive from your parents are no longer class-dependent or by choice, they're just one check location each
@@ -93,8 +98,11 @@ This list is subject to change.
 - Various ways of getting tools such as a pickaxe, shovel, hammer, etc. that weren't randomized/turned into a check location have been removed to force you to receive those tools from the item pool
   - These were mostly shop items, especially cases where some shops would randomly add one of a selection of tools to their inventory on subsequent days/visits
   - Once you receive a breakable tool from the item pool (e.g. a pickaxe or shovel), it will also become available for purchase from Dirtwater Mercantile, so if you don't have Unbreakable Tools enabled you can get another one there if necessary
+- Lost Dutch Oven Mine is now discoverable via wandering in Region C for better logic.
+- **The Perfessor's** house has been moved from Region B to Region A since I (TylerJG92) was unable to find out why getting the strange stone arrow always triggered the map location to unlock regardless of what flag options are on the player. This is to allow for those playing with Region Lock to not be able to access Region B too early.
 
-## Random Encounters
+## Random Encounters (Wander Sanity)
+>NOTE: Wander Sanity changes most of these back to vanilla if turned off.
 - You no longer need to have the Pale Horse to get the progressive encounter for a check replacing a Nex-Mex skillbook (13th encounter)
 - For many random encounters where combat is an option, their unique items (checks) will now also drop from combat if they didn't already
 - Region A:

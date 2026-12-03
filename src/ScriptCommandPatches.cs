@@ -4,6 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
+using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using Archipelago.MultiClient.Net.Models;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
@@ -11,6 +12,7 @@ using HarmonyLib;
 using UnityEngine;
 using static System.Collections.Specialized.BitVector32;
 using static ClockState;
+using UnityEngine.Analytics;
 
 namespace WOLAP
 {
@@ -112,6 +114,12 @@ namespace WOLAP
                         break;
                     case "sallyshophinting":
                         HandleSallyShopHintingCommand(cmdCopy);
+                        break;
+                    case "deathlink":
+                        SendDeathLinkCommand(cmdCopy);
+                        break;
+                    case "indeathlink":
+                        IsInDeathLinkCommand(cmdCopy);
                         break;
                 }
 
@@ -230,8 +238,8 @@ namespace WOLAP
             var locationName = cmd.StrArg(0);
             if (flags.ContainsKey(Constants.GotCheckFlagPrefix + locationName.Replace(" ", "")) || flags.ContainsKey(Constants.AddedShopCheckFlagPrefix + locationName.Replace(" ", ""))) return;
 
-            int price = UnityEngine.Random.Range(100, 1251);
-            ShopCheckLocation check = new ShopCheckLocation(locationName, "dirtwaterbartender", price);
+            var placeholderPrice = 0;
+            ShopCheckLocation check = new ShopCheckLocation(locationName, "dirtwaterbartender", placeholderPrice);
             long checkID = WolapPlugin.Archipelago.Session.Locations.GetLocationIdFromName(Constants.GameName, check.Name);
 
             bool foundItemInfo = false;
@@ -248,6 +256,23 @@ namespace WOLAP
             {
                 WolapPlugin.Log.LogWarning($"Tried to generate shop item for missed check [{locationName}], but could not retrieve the item info. This location may be disabled by an AP option.");
                 return;
+            }
+
+            int progressionPrice = UnityEngine.Random.Range(200, 1201);
+            int usefulPrice = UnityEngine.Random.Range(100, 901);
+            int defaultPrice = UnityEngine.Random.Range(50, 601);
+            var apFlags = check.ApItemInfo.Flags;
+            switch (apFlags)
+            {
+                case ItemFlags.Advancement:
+                    check.Price = progressionPrice;
+                    break;
+                case ItemFlags.NeverExclude:
+                    check.Price = usefulPrice;
+                    break;
+                default:
+                    check.Price = defaultPrice;
+                    break;
             }
 
             WolapPlugin.Log.LogInfo($"Retrieved item info for missed check [{check.Name}].");
@@ -498,6 +523,39 @@ namespace WOLAP
                             continue;
                     }
                 }
+            }
+        }
+
+        private static void SendDeathLinkCommand(MCommand cmd)
+        {
+            if (cmd.argCount != 1)
+            {
+                cmd.LogError("only expects a DeathLink cause, but got " + cmd.argChunk);
+                return;
+            }
+            if(MPlayer.instance.data.ContainsKey(Constants.DeathlinkEnabled)){
+                string cause = cmd.StrArg(0);
+                WolapPlugin.Archipelago.HandleSendingDeathlinks(cause);
+            }
+        }
+
+        private static void IsInDeathLinkCommand(MCommand cmd)
+        {
+            if (cmd.argCount != 1)
+            {
+                cmd.LogError("only expects an in a DeathLink bool, but got " + cmd.argChunk);
+                return;
+            }
+
+            var dlBool = cmd.StrArg(0);
+            switch (dlBool)
+            {
+                case "true":
+                    WolapPlugin.Archipelago.IsInADeathLink = true;
+                    return;
+                case "false":
+                    WolapPlugin.Archipelago.IsInADeathLink = false;
+                    return;
             }
         }
 
