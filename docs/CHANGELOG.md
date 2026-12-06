@@ -1,3 +1,10 @@
+# Changelog for v1.0.1
+
+## Client Changes:
+* Fixed a bug where when in `Chaotic Region Lock` you get the `Year supply of Dynamite`, `Comfortable Saddle` and the `Horses Anti-Neigh-Cromancy Amulet` in just the right order, the map icons dont replace eachother.
+
+
+---
 # Changelog for v1.0.0
 
 ## Client Changes:

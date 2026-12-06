@@ -4,7 +4,7 @@ A client mod for [West of Loathing](https://store.steampowered.com/app/597220/We
 
 ## Current Release
 
-**WOLAP Client:** v1.0.0
+**WOLAP Client:** v1.0.1
 **West of Loathing AP World:** v1.0.0
 
 WOLAP is currently considered stable and playable, though development is ongoing and additional features and randomization options are planned.
