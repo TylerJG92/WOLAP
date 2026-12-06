@@ -250,6 +250,7 @@ namespace WOLAP
                         MScript.State state = script.NewState("state_mapunlock");
                         state.AddCommand(cmd);
                         state.Execute();
+                        return true;
                     }
                     if (MPlayer.instance.data.ContainsKey("need_to_get_railcamp2") && itemName == "Horse's Anti-Neigh-Cromancy Amulet")
                     {
@@ -258,6 +259,7 @@ namespace WOLAP
                         MScript.State state = script.NewState("state_mapunlock");
                         state.AddCommand(cmd);
                         state.Execute();
+                        return true;
                     }
                     if ((itemName == "Comfortable Saddle") |  
                     (MPlayer.instance.data.ContainsKey("need_late_breadwood") && itemName == "Rubber Horse Shoes") | 
@@ -269,6 +271,7 @@ namespace WOLAP
                         MScript.State state = script.NewState("state_mapunlock");
                         state.AddCommand(cmd);
                         state.Execute();
+                        return true;
                     }
                     else {
                         if (flagVal == "2")
@@ -278,9 +281,11 @@ namespace WOLAP
                             MScript.State state = script.NewState("state_mapunlock");
                             state.AddCommand(cmd);
                             state.Execute();
+                            return true;
                         }
                     }
-                    return true;
+                    WolapPlugin.Log.LogError("Item Combination Not found, No Map Location unlocked.");
+                    return false; //this may not be needed here, but might as well have something in case there is an error later.
                 case "Ghostwood Visitor's ID": //These 2 cases for the Visitor ID and Permit are checking if the player has essentially chosent their name for the ID's when
                                                //leaving the family farm. If they havent done so yet the game still marks the items as recieved from the AP server, but dosent
                                                //send the item to the player. Instead it sets a custom flag for each that the custom_data.json script will be looking for after
