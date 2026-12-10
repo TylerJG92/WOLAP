@@ -53494,6 +53494,10 @@
     "railcamp_dynamitejim": {
       "beatrockdude": [
         [
+          "addflag",
+          "mainquest,20"
+        ],
+        [
           "rightportrait",
           "smee"
         ],
@@ -53544,10 +53548,6 @@
         [
           "addflag",
           "map_railcamp_finished,1"
-        ],
-        [
-          "addflag",
-          "mainquest,20"
         ],
         [
           "leftportrait",

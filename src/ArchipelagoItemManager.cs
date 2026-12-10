@@ -242,6 +242,7 @@ namespace WOLAP
                     WolapPlugin.Log.LogInfo($"{item.IDs[0]}.");
 
                     MPlayer.instance.data.TryGetValue(Constants.RegionLock, out string flagVal);
+                    MPlayer.instance.data.TryGetValue("mainquest", out string mqVal);
                     string arg = regionLockMapUnlocks[item.IDs[0]];
                     if (MPlayer.instance.data.ContainsKey("need_to_get_soupstock") && itemName == "Horse's Anti-Neigh-Cromancy Amulet")
                     {
@@ -251,8 +252,8 @@ namespace WOLAP
                         state.AddCommand(cmd);
                         state.Execute();
                     }
-                    if (MPlayer.instance.data.ContainsKey("need_to_get_railcamp2") && itemName == "Horse's Anti-Neigh-Cromancy Amulet")
-                    {
+                    if ((MPlayer.instance.data.ContainsKey("need_to_get_railcamp2") | mqVal == "20") && itemName == "Horse's Anti-Neigh-Cromancy Amulet")
+                    { //trying to get the railcamp to not trigger a rare bug when running item recieval at the same time as region B's normal unlock of Region E when getting the E unlock item.
                         MCommand cmd = new MCommand(MCommand.Op.MAPUNLOCK, ["railcamp2,Railroad Camp"]);
                         MScript script = new MScript("script_mapunlock", new Dictionary<string, string>());
                         MScript.State state = script.NewState("state_mapunlock");
