@@ -62995,10 +62995,6 @@
           "misspoint,Wander Sanity (Region C) - Clown Hunter"
         ],
         [
-          "customcommand",
-          "deathlink,was taken down by a clown hunter."
-        ],
-        [
           "runscript",
           "randomencounterdone"
         ],
@@ -63016,10 +63012,6 @@
           "misspoint,Wander Sanity (Region C) - Clown Hunter"
         ],
         [
-          "customcommand",
-          "deathlink,was taken down by a clown hunter."
-        ],
-        [
           "adddailyflag",
           "beatenup"
         ],
@@ -63033,6 +63025,109 @@
         [
           "exit",
           "close:map"
+        ]
+      ],
+      "lose": [
+        [
+          "say",
+          "The clown hunter beats the hell out of you. Fortunately, since you aren't actually a clown, he can't quite bring himself to kill you outright."
+        ],
+        [
+          "incflag",
+          "ending_fightslost"
+        ],
+        [
+          "delflag",
+          "cowfight"
+        ],
+        [
+          "delflag",
+          "undeadfight"
+        ],
+        [
+          "delflag",
+          "housefight"
+        ],
+        [
+          "incflag",
+          "winstreak_region@regionto@,-2"
+        ],
+        [
+          "if",
+          "hasflag(winstreak_region@regionto@)<0"
+        ],
+        [
+          "addflag",
+          "winstreak_region@regionto@,0"
+        ],
+        [
+          "incflag",
+          "combatslost,1"
+        ],
+        [
+          "if",
+          "hasflag(combatslost)>10 && !hasskill(gluttonforpunishment) && !hasflag(gaveup)"
+        ],
+        [
+          "addskill",
+          "gluttonforpunishment"
+        ],
+        [
+          "if",
+          "hasskill(gluttonforpunishment) && !hasflag(gaveup)"
+        ],
+        [
+          "addstate",
+          "region,@regionto@"
+        ],
+        [
+          "if",
+          "hasskill(gluttonforpunishment) && !hasflag(gaveup)"
+        ],
+        [
+          "addxp",
+          "@xpreward_$region$@/2"
+        ],
+        [
+          "delflag",
+          "gaveup"
+        ],
+        [
+          "customcommand",
+          "deathlink,was taken down by a clown hunter."
+        ],
+        [
+          "if",
+          "haseffect(angry)<@toughness@"
+        ],
+        [
+          "goto",
+          "dontexplode"
+        ],
+        [
+          "addeffect",
+          "angry"
+        ],
+        [
+          "say",
+          "You get so angry about losing that fight that you pass out."
+        ],
+        [
+          "incflag",
+          "winstreak_region@regionto@,-3"
+        ],
+        [
+          "if",
+          "hasflag(winstreak_region@regionto@)<0"
+        ],
+        [
+          "addflag",
+          "winstreak_region@regionto@,0"
+        ],
+        [
+          "option",
+          "sleef",
+          "Zzzzz"
         ]
       ],
       "losedone": [
