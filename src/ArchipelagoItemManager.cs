@@ -251,7 +251,7 @@ namespace WOLAP
                         MScript.State state = script.NewState("state_mapunlock");
                         state.AddCommand(cmd);
                         state.Execute();
-                        return true;
+                        //return true; //was causing return early, besides the railcamp needs to be evaluated regardless so no longer return after this.
                     }
                     if ((MPlayer.instance.data.ContainsKey("need_to_get_railcamp2") | mqVal == "20") && itemName == "Horse's Anti-Neigh-Cromancy Amulet")
                     { //trying to get the railcamp to not trigger a rare bug when running item recieval at the same time as region B's normal unlock of Region E when getting the E unlock item.
