@@ -7,6 +7,7 @@
 ## APWorld Changes:
 * Fixed the missing region table addon for `Breadwood`, causing Region D to not unlock in logic in `Chaotic Region Unlock` unless you also had Region E unlocked.
 * Adjusted a logic requirement for the location `El Vibrato Chamber (Curious False Mountain) - TIMESQUEEZE Cowsbane Seeds` showing in logic when you can also grow the seeds. (since it was sent to the missed check shop)
+* Adjusted Logic for requirements on how to get the Keystone for El Vibrato.
 
 ---
 # Changelog for v1.0.1
