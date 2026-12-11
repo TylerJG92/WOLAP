@@ -1,5 +1,19 @@
 # Changelog
 
+# v1.0.2
+> V1.0.2 of both the APWorld and Client are compatable with worlds generated in v1.0.0, with slight generation hiccups that are minor.
+
+## Client Changes:
+* Fixed a bug railcamp2 Failed to unlock as a result of either region unlocking  in the cutscene of the train moving to Region E or the early return of Soupstock unlocking instead.
+* Fixed a bug where `Deathlink` will always send (if enabled) when done talking to the Clown Hunter.
+
+## APWorld Changes:
+* Fixed the missing region table addon for `Breadwood`, causing Region D to not unlock in logic in `Chaotic Region Unlock` unless you also had Region E unlocked.
+* Adjusted a logic requirement for the location `El Vibrato Chamber (Curious False Mountain) - TIMESQUEEZE Cowsbane Seeds` showing in logic when you can also grow the seeds. (since it was sent to the missed check shop)
+* Adjusted Logic for requirements on how to get the Keystone for El Vibrato.
+* Added Addtional Location access rule for Dannys Tannery when the generator wants the player to access that Region via Circus Inside.
+
+---
 # v1.0.1
 
 ## Client Changes:
