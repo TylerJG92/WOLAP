@@ -1,3 +1,20 @@
+# Changelog for v1.0.3
+
+## Client Changes:
+* Fixed a typo bug where `Tea Service (With Tea)` was not sending
+
+## APWorld Changes:
+* Removed UT Interpret Slot Data Implamentation as it was not needed.
+* Added item `Glass Eye` to DLC Only List:
+    * Was causing an item to fill that could not send to games without the DLC enabled leading to a "recieved item" popup that was empty.
+* Removed Items that are only needed on the Runaway Train quest from the pool unless the `Honey Jelly Bean` Is selected as a Norton Method.
+* Updated Yaml options for `Bridge Method` and `Norton Method` to now be a Set Option instead of multiple toggles.
+    * By default all options are selected and can be removed. 
+    * `Random (Single)` and `Random (Multiple)` are also options for the methods that will choose either a single method or multiple methods (1 included).
+        * If no option is selected it will now default to selecting `Random (Single)` for that method
+        * If Either Random Option is selected they will override selected options. `Random (Multiple)` will be used if both random options are selected.
+
+---
 # Changelog for v1.0.2
 
 ## Client Changes:
