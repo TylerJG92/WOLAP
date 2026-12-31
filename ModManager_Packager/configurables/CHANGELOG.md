@@ -1,5 +1,16 @@
 # Changelog
 
+# v1.0.4
+> V1.0.4 of the Client is compatable with worlds generated with v1.0.0 and later.
+> NOTE: There is no update to the APWorld with this update, continue using APWorld v1.0.3
+
+## Client Changes:
+* Fixed the check location `Dirtwater Band - Watch The Aristocrats Play (Ring The Bell)` from being able to be collected prematurely.
+
+## APWorld Changes:
+No changes to the APWorld were made in this version, continue using APWorld version 1.0.3
+
+---
 # v1.0.3
 > V1.0.3 of both the APWorld and Client are compatable with worlds generated with v1.0.0 and later. 
 >

@@ -22942,7 +22942,7 @@
       "hit": [
         [
           "if",
-          "hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember1) && !hasflag(got_the_whole_band_together_check)"
+          "hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember2) && hasflag(dirtwater_bandmember3) && hasflag(dirtwater_bandmember4) && hasflag(dirtwater_bandmember5) && !hasflag(got_the_whole_band_together_check)"
         ],
         [
           "say",
@@ -22950,7 +22950,7 @@
         ],
         [
           "if",
-          "hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember1) && !hasflag(got_the_whole_band_together_check)"
+          "hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember2) && hasflag(dirtwater_bandmember3) && hasflag(dirtwater_bandmember4) && hasflag(dirtwater_bandmember5) && !hasflag(got_the_whole_band_together_check)"
         ],
         [
           "customcommand",
@@ -22958,7 +22958,7 @@
         ],
         [
           "if",
-          "hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember1) && !hasflag(got_the_whole_band_together_check)"
+          "hasflag(dirtwater_bandmember1) && hasflag(dirtwater_bandmember2) && hasflag(dirtwater_bandmember3) && hasflag(dirtwater_bandmember4) && hasflag(dirtwater_bandmember5) && !hasflag(got_the_whole_band_together_check)"
         ],
         [
           "addflag",
